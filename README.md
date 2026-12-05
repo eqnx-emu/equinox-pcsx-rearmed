@@ -82,7 +82,7 @@ argument line (protocol version 1):
 | `--rom`      | yes      | Path of the disc image to run (see Games and BIOS). |
 | `--title`    | no       | Display name of the game. |
 | `--saves`    | no       | Directory for memory cards (`<disc stem>.srm`, memory card 1). |
-| `--states`   | no       | Directory for save states. Saving a state also writes a small picture of the game beside it (`<stem>.state.png`), shown in the pause menu. |
+| `--states`   | no       | Directory for save states: four slots (`<stem>.state`, `<stem>.state2` to `<stem>.state4`) and the state kept on exit (`<stem>.state.auto`). Saving a slot also writes a small picture of the game beside it (`<stem>.state.png`), shown in the pause menu. |
 | `--return`   | yes      | Path of the Equinox `.nro` to reopen on exit. |
 | `--resume`   | no       | Opaque token. The runner never interprets it; Equinox decides what it holds (screen, filter, game) and gets it back unchanged. |
 | `--cover`    | no       | PNG of the game cover, used by the `cover` border. Without it, `cover` falls back to `equinox`. |
@@ -96,6 +96,19 @@ On exit the runner calls `envSetNextLoad` with `"<return>" --resume "<token>"`, 
 Equinox reopens with `--resume <token>`. libnx splits that string on spaces with
 double-quote grouping and no escapes, so double quotes and control characters are
 stripped from the values.
+
+## Where you left off
+
+"Sair para o Equinox" in the pause menu saves the game as it is to `<stem>.state.auto`, and
+the next start goes on from there. That state is tied to the memory card on the SD card when it
+was made: if the memory card changed since (another session, a copy from a PC), or the state does
+not load, the game starts as usual and nothing is lost. When the state cannot be written (a full SD
+card), the old one stays and the item asks to be chosen again: "Sair sem salvar". Leaving
+through HOME keeps no state.
+
+The pause menu also has four slots for saving and loading by hand (left and right change the
+slot) and "Recomeçar", which resets the console after a second press. The automatic state
+never takes a slot.
 
 ## Video options
 

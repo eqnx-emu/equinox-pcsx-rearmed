@@ -19,6 +19,10 @@ TEST_CASE("stem keeps dots inside name") {
 
 TEST_CASE("state path") {
     CHECK(statePath("/st", "/r/Game.chd") == "/st/Game.state");
+    CHECK(statePath("/st", "/r/Game.chd", 1) == "/st/Game.state");
+    CHECK(statePath("/st", "/r/Game.chd", 4) == "/st/Game.state4");
+    CHECK(stateThumbPath("/st", "/r/Game.chd", 4) == "/st/Game.state4.png");
+    CHECK(autoStatePath("/st", "/r/Game.chd") == "/st/Game.state.auto");
 }
 
 TEST_CASE("the state thumbnail sits beside the state") {

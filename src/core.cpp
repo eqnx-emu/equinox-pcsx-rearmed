@@ -153,6 +153,10 @@ bool Core::load(const std::string& discPath, const std::string& systemDir, const
     return true;
 }
 
+void Core::reset() {
+    if (loaded_) retro_reset();
+}
+
 void Core::runFrame() {
     if (loaded_) retro_run();
 }
