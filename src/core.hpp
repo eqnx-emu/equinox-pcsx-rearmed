@@ -17,6 +17,7 @@ public:
     // systemDir holds the BIOS files (scph*.bin); without one the core uses its HLE BIOS.
     // saveDir is handed to the core as its save folder.
     bool load(const std::string& discPath, const std::string& systemDir, const std::string& saveDir);
+    void reset();     // retro_reset: the console's button; the save stays
     void runFrame();  // retro_run
     void unload();
 
