@@ -18,6 +18,8 @@ the Equinox app (a Moonlight fork) to play PlayStation games.
   no license header). `romfs/shaders/LICENSES.md` lists them file by file, and the
   GPL text is in `romfs/shaders/GPL-2.0.txt`. They are packed into the `.nro`'s
   romfs and read at run time.
+- `romfs/fonts/` holds Big Shoulders and Hanken Grotesk, the fonts of Equinox, under the
+  SIL Open Font License (the two `*_OFL.txt` files beside them).
 
 ## Build
 
