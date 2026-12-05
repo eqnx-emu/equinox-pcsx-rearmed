@@ -110,6 +110,12 @@ The pause menu also has four slots for saving and loading by hand (left and righ
 slot) and "Recomeçar", which resets the console after a second press. The automatic state
 never takes a slot.
 
+## Speed
+
+"Velocidade" in the pause menu plays the game at 1x, 2x or 3x (left and right). ZR is a game button on the PS1, so only the menu changes the speed. While
+faster, the sound is off and a small ">> 2x" shows in the corner. When the console cannot run that
+many frames in one refresh, it runs as many as fit, so the picture never stalls.
+
 ## Video options
 
 The pause menu has a "Vídeo" item. The global defaults come from the `--video` file;
